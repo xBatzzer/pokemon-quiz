@@ -23,6 +23,20 @@
               (answerSelected)="onAnswer($event)"
             />
           }
+          @case (QuestionType.GENERATION) {
+            <app-question-type
+              [question]="question"
+              [revealed]="answerRevealed()"
+              (answerSelected)="onAnswer($event)"
+            />
+          }
+          @case (QuestionType.WHO_HAS_TYPE) {
+            <app-question-type
+              [question]="question"
+              [revealed]="answerRevealed()"
+              (answerSelected)="onAnswer($event)"
+            />
+          }
           @case (QuestionType.STAT_COMPARE) {
             <app-question-stat
               [question]="question"

@@ -2,7 +2,9 @@ export enum QuestionType {
   SILHOUETTE = 'silhouette',
   TYPE_GUESS = 'type_guess',
   STAT_COMPARE = 'stat_compare',
-  POKEDEX_NUMBER = 'pokedex_number'
+  POKEDEX_NUMBER = 'pokedex_number',
+  GENERATION = 'generation',
+  WHO_HAS_TYPE = 'who_has_type'
 }
 
 export interface QuestionOption {
@@ -38,4 +40,5 @@ export interface QuizAnswer {
 export interface QuizConfig {
   totalQuestions: number;
   questionTypes: QuestionType[];
+  generations: number[];
 }

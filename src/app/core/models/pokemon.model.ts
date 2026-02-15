@@ -2,6 +2,7 @@ export interface Pokemon {
   id: number;
   name: string;
   nameEs: string;
+  generation: number;
   types: PokemonType[];
   stats: PokemonStat[];
   spriteUrl: string;
