@@ -1,0 +1,59 @@
+<div class="home-container">
+  <div class="hero">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"
+         alt="Pikachu" class="hero-image" />
+    <h1>Pokémon Quiz</h1>
+    <p class="subtitle">Generaciones I - V</p>
+  </div>
+
+  @if (pokemonService.isLoading()) {
+    <div class="loading-section">
+      <app-pokeball-spinner />
+      <p class="loading-text">Cargando datos de Pokémon...</p>
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="pokemonService.loadProgress()"></div>
+      </div>
+      <p class="progress-text">{{ pokemonService.loadProgress() }}%</p>
+    </div>
+  } @else if (pokemonService.isLoaded()) {
+    <div class="quiz-config">
+      <h2>Configuración del Quiz</h2>
+
+      <div class="config-group">
+        <label class="config-label">Número de preguntas</label>
+        <div class="button-group">
+          @for (count of questionCounts; track count) {
+            <button class="count-btn"
+                    [class.selected]="selectedCount() === count"
+                    (click)="selectedCount.set(count)">
+              {{ count }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="config-group">
+        <label class="config-label">Tipos de preguntas</label>
+        <div class="type-options">
+          @for (type of questionTypeOptions; track type.value) {
+            <label class="checkbox-label" [class.checked]="isTypeSelected(type.value)">
+              <input type="checkbox"
+                     [checked]="isTypeSelected(type.value)"
+                     (change)="toggleType(type.value)" />
+              <span class="checkmark"></span>
+              {{ type.label }}
+            </label>
+          }
+        </div>
+      </div>
+
+      <button class="start-button" (click)="startQuiz()" [disabled]="selectedTypes().length === 0">
+        ¡Iniciar Quiz!
+      </button>
+    </div>
+  } @else {
+    <button class="load-button" (click)="loadData()">
+      Cargar datos y jugar
+    </button>
+  }
+</div>

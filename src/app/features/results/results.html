@@ -1,0 +1,43 @@
+<div class="results-container">
+  @if (state(); as quiz) {
+    <div class="results-card">
+      <div class="rating-section">
+        <span class="rating-emoji">{{ rating().emoji }}</span>
+        <h1 class="rating-title">{{ rating().title }}</h1>
+      </div>
+
+      <div class="score-section">
+        <div class="score-circle">
+          <span class="score-number">{{ quiz.score }}</span>
+          <span class="score-separator">/</span>
+          <span class="score-total">{{ quiz.totalQuestions }}</span>
+        </div>
+        <p class="score-percentage">{{ percentage() }}% de aciertos</p>
+      </div>
+
+      <div class="answers-summary">
+        <h3>Resumen de respuestas</h3>
+        <div class="answers-list">
+          @for (answer of quiz.answers; track $index) {
+            <div class="answer-item" [class.correct]="answer.isCorrect" [class.incorrect]="!answer.isCorrect">
+              <span class="answer-icon">{{ answer.isCorrect ? '✓' : '✗' }}</span>
+              <span class="answer-question">{{ answer.question.prompt }}</span>
+              @if (!answer.isCorrect) {
+                <span class="answer-correct">→ {{ answer.question.correctAnswer }}</span>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <button class="play-again-btn" (click)="playAgain()">
+        Jugar de nuevo
+      </button>
+    </div>
+  } @else {
+    <div class="no-results">
+      <p>No hay resultados disponibles.</p>
+      <button class="play-again-btn" (click)="playAgain()">Ir al inicio</button>
+    </div>
+  }
+</div>

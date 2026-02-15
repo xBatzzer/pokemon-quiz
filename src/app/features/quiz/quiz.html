@@ -1,0 +1,59 @@
+<div class="quiz-container">
+  @if (quizService.quizState(); as state) {
+    <app-score-bar
+      [currentQuestion]="state.currentIndex"
+      [totalQuestions]="state.totalQuestions"
+      [score]="state.score"
+    />
+
+    @if (quizService.currentQuestion(); as question) {
+      <div class="question-wrapper">
+        @switch (question.type) {
+          @case (QuestionType.SILHOUETTE) {
+            <app-question-silhouette
+              [question]="question"
+              [revealed]="answerRevealed()"
+              (answerSelected)="onAnswer($event)"
+            />
+          }
+          @case (QuestionType.TYPE_GUESS) {
+            <app-question-type
+              [question]="question"
+              [revealed]="answerRevealed()"
+              (answerSelected)="onAnswer($event)"
+            />
+          }
+          @case (QuestionType.STAT_COMPARE) {
+            <app-question-stat
+              [question]="question"
+              [revealed]="answerRevealed()"
+              (answerSelected)="onAnswer($event)"
+            />
+          }
+          @case (QuestionType.POKEDEX_NUMBER) {
+            <app-question-pokedex
+              [question]="question"
+              [revealed]="answerRevealed()"
+              (answerSelected)="onAnswer($event)"
+            />
+          }
+        }
+      </div>
+    }
+
+    @if (feedbackCorrect() !== null) {
+      <div class="feedback-overlay" [class.correct]="feedbackCorrect()" [class.incorrect]="!feedbackCorrect()">
+        @if (feedbackCorrect()) {
+          <span class="feedback-icon">&#10004;</span>
+          <span>¡Correcto!</span>
+        } @else {
+          <span class="feedback-icon">&#10008;</span>
+          <span>Incorrecto</span>
+          @if (feedbackAnswer()) {
+            <span class="correct-answer">Respuesta: {{ feedbackAnswer() }}</span>
+          }
+        }
+      </div>
+    }
+  }
+</div>

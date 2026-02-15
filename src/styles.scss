@@ -1,1 +1,52 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --pk-red: #E3350D;
+  --pk-red-dark: #B52A0A;
+  --pk-red-light: #FF6B4D;
+  --pk-yellow: #FFCB05;
+  --pk-yellow-dark: #C7A008;
+  --pk-blue: #3B4CCA;
+  --pk-blue-dark: #2A3A9E;
+  --pk-blue-light: #6B7CE0;
+  --pk-white: #FFFFFF;
+  --pk-black: #2D2D2D;
+  --pk-gray-light: #F5F5F5;
+  --pk-gray: #E0E0E0;
+  --pk-gray-text: #666;
+
+  --type-normal: #A8A878;
+  --type-fire: #F08030;
+  --type-water: #6890F0;
+  --type-electric: #F8D030;
+  --type-grass: #78C850;
+  --type-ice: #98D8D8;
+  --type-fighting: #C03028;
+  --type-poison: #A040A0;
+  --type-ground: #E0C068;
+  --type-flying: #A890F0;
+  --type-psychic: #F85888;
+  --type-bug: #A8B820;
+  --type-rock: #B8A038;
+  --type-ghost: #705898;
+  --type-dragon: #7038F8;
+  --type-dark: #705848;
+  --type-steel: #B8B8D0;
+  --type-fairy: #EE99AC;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+  color: var(--pk-black);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}

@@ -1,0 +1,64 @@
+.question-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.prompt {
+  color: var(--pk-blue);
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.image-wrapper {
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pokemon-image {
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 300px;
+}
+
+.option-btn {
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--pk-blue);
+  border-radius: 10px;
+  background: white;
+  color: var(--pk-blue);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: var(--pk-blue);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  &:disabled { cursor: default; opacity: 0.8; }
+  &.correct { background: #4CAF50; border-color: #4CAF50; color: white; animation: pulse 0.4s ease; }
+  &.incorrect { background: var(--pk-red); border-color: var(--pk-red); color: white; animation: shake 0.4s ease; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); }
+}

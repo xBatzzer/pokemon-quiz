@@ -1,0 +1,232 @@
+.home-container {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  .hero-image {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    color: var(--pk-yellow);
+    text-shadow: 3px 3px 0 var(--pk-blue), -1px -1px 0 var(--pk-blue),
+                 1px -1px 0 var(--pk-blue), -1px 1px 0 var(--pk-blue);
+    margin: 0.5rem 0 0.25rem;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+    color: var(--pk-gray-text);
+    font-weight: 500;
+  }
+}
+
+.loading-section {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  .loading-text {
+    font-size: 1.1rem;
+    color: var(--pk-black);
+  }
+
+  .progress-bar {
+    width: 300px;
+    max-width: 90vw;
+    height: 20px;
+    background: var(--pk-gray);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid var(--pk-black);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pk-red), var(--pk-yellow));
+    transition: width 0.3s ease;
+    border-radius: 8px;
+  }
+
+  .progress-text {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--pk-blue);
+  }
+}
+
+.quiz-config {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border: 3px solid var(--pk-blue);
+
+  h2 {
+    text-align: center;
+    color: var(--pk-blue);
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+  }
+}
+
+.config-group {
+  margin-bottom: 1.5rem;
+
+  .config-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--pk-black);
+    font-size: 1rem;
+  }
+}
+
+.button-group {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.count-btn {
+  padding: 0.6rem 1.5rem;
+  border: 2px solid var(--pk-blue);
+  border-radius: 8px;
+  background: white;
+  color: var(--pk-blue);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: var(--pk-blue-light);
+    color: white;
+  }
+
+  &.selected {
+    background: var(--pk-blue);
+    color: white;
+  }
+}
+
+.type-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--pk-gray);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+
+  input[type="checkbox"] {
+    display: none;
+  }
+
+  .checkmark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--pk-blue);
+    border-radius: 4px;
+    position: relative;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+
+  &.checked {
+    border-color: var(--pk-blue);
+    background: rgba(59, 76, 202, 0.05);
+
+    .checkmark {
+      background: var(--pk-blue);
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 5px;
+        top: 1px;
+        width: 6px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+    }
+  }
+
+  &:hover {
+    border-color: var(--pk-blue-light);
+  }
+}
+
+.start-button {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  background: var(--pk-red);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 1rem;
+
+  &:hover:not(:disabled) {
+    background: var(--pk-red-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(227, 53, 13, 0.4);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.load-button {
+  padding: 1rem 2.5rem;
+  background: var(--pk-red);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: var(--pk-red-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(227, 53, 13, 0.4);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
